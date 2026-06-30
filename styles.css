@@ -1,0 +1,140 @@
+:root {
+  --font-smallest: 0.63rem;
+  --font-sm: 0.75rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* STYLE GUIDE 
+FONT SIZES 
+ 10
+ 12
+ 16
+ 20
+ 25
+ 32
+ 39
+ 49
+ 61
+
+
+*/
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+.carousel-container {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in;
+  background-repeat: no-repeat;
+
+  background-size: cover;
+  background-position: top;
+}
+
+.carousel-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.75) 30%,
+      rgba(0, 0, 0, 0.4) 60%,
+      rgba(0, 0, 0, 0.75) 100%
+    ),
+    linear-gradient(to top, rgba(0, 0, 0, 1), transparent 40%);
+}
+.carousel-data {
+  position: absolute;
+  z-index: 2;
+  top: 60%;
+  left: 2%;
+  transform: translateY(-50%);
+  max-width: 672px;
+}
+.carousel-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.meta {
+  display: flex;
+  gap: 15px;
+  /* margin-bottom: 15px; */
+  color: #ddd;
+}
+.title {
+  /* color: rgb(236, 25, 25); */
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 20px;
+  color: #ddd;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #ddd;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  border: none;
+  padding: 15px 35px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.play {
+  background-color: rgb(236, 25, 25);
+  color: #ddd;
+}
+
+.info {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+@keyframes slide-in {
+  0% {
+    transform: translateX(300px);
+    /* opacity: 0; */
+  }
+
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+.carousel-container.active {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.carousel-container.prev {
+  transform: translateX(-100%);
+  z-index: 1;
+}
