@@ -1,6 +1,13 @@
 :root {
   --font-smallest: 0.63rem;
   --font-sm: 0.75rem;
+  --font-base: 1rem;
+  --font-md: 1.25rem;
+  --font-lg: 1.57rem;
+  --font-xl: 2rem;
+  --font-xxl: 2.44rem;
+  --font-h2: 3.06rem;
+  --font-h1: 3.82rem;
 }
 
 * {
@@ -78,10 +85,10 @@ FONT SIZES
 }
 .title {
   /* color: rgb(236, 25, 25); */
-  font-size: 36px;
+  font-size: var(--font-h2);
   font-weight: 900;
   line-height: 1;
-  margin-bottom: 20px;
+  /* margin-bottom: 20px; */
   color: #ddd;
   text-transform: uppercase;
 }
