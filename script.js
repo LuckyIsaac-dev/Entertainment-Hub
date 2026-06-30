@@ -135,13 +135,17 @@ async function getMovies() {
           class="carousel-container active"
           style="background-image: url(${backdrop})"
         >
-          <div class="carousel-data">
-            <h3 class="title">${movie.title}</h3>
-            <div class="meta">
-              <span>⭐${movie.vote_average.toFixed(1)} </span>
-              <span>${movie.release_date.slice(0, 4)}</span>
-              <span>${movie.media_type}</span>
-            </div>
+     
+        <div class="carousel-data">
+          <h2 class="title">${movie.title}</h2>
+          <div class="meta">
+            <span class="rating">★ ${movie.vote_average.toFixed(1)} </span>
+            <span class="dot">•</span>
+            <span>${movie.release_date.slice(0, 4)}</span>
+            <span class="dot">•</span>
+            <span class="genre-tag">${movie.media_type}</span>
+            <span class="genre-tag">Adventure</span>
+          </div>
   
             <p class="description">
             ${movie.overview.length > 300 ? movie.overview.slice(0, 300) + "..." : movie.overview}
@@ -197,3 +201,11 @@ getMovies().then(() => {
 let c =
   "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest – including the terrifying creatures that come out when the sun goes down.After breaking the mysterious   to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price";
 console.log(c.slice(0, 600) + "...");
+//  <div class="carousel-data">
+//         <h3 class="title">${movie.title}</h3>
+//         <div class="meta">
+//           <span>⭐${movie.vote_average.toFixed(1)} </span>
+//           <span>${movie.release_date.slice(0, 4)}</span>
+//           <span>${movie.media_type}</span>
+//         </div>
+//     <div class="carousel-data"></div>

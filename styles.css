@@ -67,7 +67,7 @@ FONT SIZES
 .carousel-data {
   position: absolute;
   z-index: 2;
-  top: 60%;
+  top: 50%;
   left: 2%;
   transform: translateY(-50%);
   max-width: 672px;
@@ -80,24 +80,35 @@ FONT SIZES
 .meta {
   display: flex;
   gap: 15px;
-  /* margin-bottom: 15px; */
+  align-items: center;
+  margin-bottom: 10px;
   color: #ddd;
+  font-size: var(--font-sm);
 }
 .title {
   /* color: rgb(236, 25, 25); */
   font-size: var(--font-h2);
   font-weight: 900;
   line-height: 1;
-  /* margin-bottom: 20px; */
+  margin-bottom: 1rem;
   color: #ddd;
   text-transform: uppercase;
 }
-
+.rating {
+  color: rgb(236, 25, 25);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.dot {
+  opacity: 0.4;
+}
 .description {
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.6;
   color: #ddd;
   margin-bottom: 30px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 400;
 }
 
 .buttons {
