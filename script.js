@@ -120,7 +120,7 @@ i = -1;
 async function getMovies() {
   try {
     const res = await fetch(
-      `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`,
+      `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`,
     );
     const data = await res.json();
     const movies = data.results;
