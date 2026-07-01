@@ -169,6 +169,7 @@ FONT SIZES
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding-top: 2rem;
+  padding-left: 0.75rem;
 }
 .trending-music::-webkit-scrollbar {
   display: none;
@@ -200,6 +201,9 @@ FONT SIZES
 .music-image img {
   width: 100%;
   border-radius: 10px;
+}
+.music-info {
+  padding-left: 8px;
 }
 
 .artist {
