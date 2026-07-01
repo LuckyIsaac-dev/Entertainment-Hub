@@ -156,3 +156,22 @@ FONT SIZES
   transform: translateX(-100%);
   z-index: 1;
 }
+
+/* Music section */
+.music-album {
+  border: none;
+  width: 280px;
+}
+
+.music-image {
+  width: 100%;
+  padding-bottom: 5px;
+}
+.music-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.artist {
+  font-size: var(--font-sm);
+}
