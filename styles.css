@@ -1,8 +1,8 @@
 :root {
-  --font-smallest: 0.63rem;
-  --font-sm: 0.75rem;
+  --font-sm: 0.63rem;
+  --font-md: 0.75rem;
   --font-base: 1rem;
-  --font-md: 1.25rem;
+  --font-bg: 1.25rem;
   --font-lg: 1.57rem;
   --font-xl: 2rem;
   --font-xxl: 2.44rem;
@@ -158,9 +158,39 @@ FONT SIZES
 }
 
 /* Music section */
+.trending-music {
+  display: grid;
+  grid-auto-columns: 300px;
+  grid-auto-flow: column;
+  position: relative;
+  overflow-x: scroll;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-top: 2rem;
+}
+.trending-music::-webkit-scrollbar {
+  display: none;
+}
+.next-slide {
+  position: absolute;
+  font-size: var(--font-xl);
+  font-weight: 700;
+  right: 0%;
+  top: 1%;
+  color: white;
+  height: 100%;
+  justify-content: end;
+  display: flex;
+  align-items: center;
+  background-color: rgba(235, 232, 232, 0.205);
+  width: 100px;
+}
 .music-album {
   border: none;
   width: 280px;
+  overflow: hidden;
 }
 
 .music-image {
@@ -173,5 +203,8 @@ FONT SIZES
 }
 
 .artist {
-  font-size: var(--font-sm);
+  font-size: var(--font-md);
+}
+.music-name {
+  font-size: var(--font-base);
 }
