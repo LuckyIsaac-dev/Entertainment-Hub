@@ -175,7 +175,7 @@ FONT SIZES
   display: none;
 }
 .next-slide {
-  position: absolute;
+  position: fixed;
   font-size: var(--font-xl);
   font-weight: 700;
   right: 0%;
@@ -187,6 +187,7 @@ FONT SIZES
   align-items: center;
   background-color: rgba(235, 232, 232, 0.205);
   width: 100px;
+  cursor: pointer;
 }
 .music-album {
   border: none;

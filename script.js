@@ -198,3 +198,37 @@ getMovies().then(() => {
   }
   setInterval(nextSlide, 10000);
 });
+
+async function trendingMusic() {
+  const data = await fetch(
+    "https://itunes.apple.com/us/rss/topsongs/limit=20/json",
+  );
+  const response = await data.json();
+  const music = response.feed.entry;
+  let html = "";
+
+  music.forEach((song) => {
+    const artist = song["im:artist"].label;
+    const musicTitle = song["im:name"].label;
+    const image = song["im:image"];
+    console.log(image);
+    html += `
+     <div class="music-album">
+        <div class="music-image">
+          <img src="${image[2].label}" alt="" />
+        </div>
+        <div class="music-info">
+          <p class="music-name">${musicTitle}</p>
+          <span class="artist">${artist}</span>
+        </div>
+      </div>
+    
+    `;
+  });
+  document.querySelector(".trending-music").innerHTML += html;
+  const musicRow = document.querySelector(".trending-music");
+  document.querySelector(".next-slide").addEventListener("click", () => {
+    musicRow.scrollBy({ left: 500, behavior: "smooth" });
+  });
+}
+trendingMusic();
