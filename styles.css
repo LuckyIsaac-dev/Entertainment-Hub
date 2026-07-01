@@ -8,6 +8,12 @@
   --font-xxl: 2.44rem;
   --font-h2: 3.06rem;
   --font-h1: 3.82rem;
+  --light-weight: 300;
+  --regular-weight: 400;
+  --medium-weight: 500;
+  --semi-bold: 600;
+  --bold-weight: 700;
+  --extra-bold: 800;
 }
 
 * {
@@ -30,7 +36,13 @@ FONT SIZES
  39
  49
  61
-
+  FONT-WEIGHTS 
+  300
+  400
+  500
+  600
+  700
+  800
 
 */
 .hero {
@@ -162,7 +174,7 @@ FONT SIZES
   display: grid;
   grid-auto-columns: 300px;
   grid-auto-flow: column;
-  position: relative;
+
   overflow-x: scroll;
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -174,18 +186,37 @@ FONT SIZES
 .trending-music::-webkit-scrollbar {
   display: none;
 }
+#music-section {
+  position: relative;
+  border: 10px solid;
+}
 .next-slide {
-  position: fixed;
+  position: absolute;
   font-size: var(--font-xl);
   font-weight: 700;
   right: 0%;
-  top: 1%;
+  top: 0%;
+  color: rgb(255, 4, 4);
+  height: 100%;
+  justify-content: end;
+  display: flex;
+  align-items: center;
+  background-color: rgba(236, 0, 0, 0.205);
+  width: 100px;
+  cursor: pointer;
+}
+.next-slide-left {
+  position: absolute;
+  font-size: var(--font-xl);
+  font-weight: 700;
+  left: 0%;
+  top: 0%;
   color: white;
   height: 100%;
   justify-content: end;
   display: flex;
   align-items: center;
-  background-color: rgba(235, 232, 232, 0.205);
+  background-color: rgba(0, 0, 0, 0.205);
   width: 100px;
   cursor: pointer;
 }

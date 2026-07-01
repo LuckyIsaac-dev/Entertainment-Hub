@@ -228,7 +228,11 @@ async function trendingMusic() {
   document.querySelector(".trending-music").innerHTML += html;
   const musicRow = document.querySelector(".trending-music");
   document.querySelector(".next-slide").addEventListener("click", () => {
-    musicRow.scrollBy({ left: 500, behavior: "smooth" });
+    musicRow.scrollBy({ left: 1000, behavior: "smooth" });
+  });
+
+  document.querySelector(".next-slide-left").addEventListener("click", () => {
+    musicRow.scrollBy({ left: -1000, behavior: "smooth" });
   });
 }
 trendingMusic();
