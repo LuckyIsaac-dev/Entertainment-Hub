@@ -21,10 +21,10 @@
   padding: 0;
   box-sizing: border-box;
 }
-body {
+/* body {
   font-family: "Inter", sans-serif;
   background-color: #000;
-}
+} */
 
 /* STYLE GUIDE 
 FONT SIZES 
@@ -262,11 +262,40 @@ FONT SIZES
 }
 /* MOVIE SECTION */
 .movie-image {
-  width: 200px;
+  position: relative;
   inset: 0;
+  background-size: cover;
+  background-position: top;
+  border-radius: 10px;
+  padding: 10px;
+  width: 350px;
+  height: 200px;
 }
-.movie-image img {
-  width: 100%;
+.movie-image::before {
+  content: "";
+  position: absolute;
+  border-radius: 10px;
+  padding: 100px;
+  top: 0%;
+  right: 0%;
+  left: 0%;
+  right: 0%;
+
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.98) 0%,
+    rgba(0, 0, 0, 0.8) 30%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  /* linear-gradient(to top, rgba(0, 0, 0, 1), transparent 40%); */
+  z-index: 1;
+}
+.movie-name {
+  color: white;
+  z-index: 2;
+  position: absolute;
+  top: 80%;
 }
 .movie-slide-left {
   color: white;
