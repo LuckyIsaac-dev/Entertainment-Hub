@@ -253,4 +253,5 @@ FONT SIZES
   color: #ddd;
   font-weight: var(--weight-600);
   font-size: var(--font-base);
+  text-transform: capitalize;
 }

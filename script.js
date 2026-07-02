@@ -124,7 +124,7 @@ async function getMovies() {
     );
     const data = await res.json();
     const movies = data.results;
-    console.log(movies);
+
     let html = "";
 
     movies.forEach((movie) => {
@@ -199,32 +199,14 @@ getMovies().then(() => {
   setInterval(nextSlide, 10000);
 });
 
-async function trendingMusic() {
+async function getTrendingSongs() {
   const data = await fetch(
-    "https://itunes.apple.com/us/rss/topsongs/limit=20/json",
+    `https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&limit=20&api_key=${LAST_FM_KEY}&format=json`,
   );
   const response = await data.json();
-  const music = response.feed.entry;
-  let html = "";
+  const music = response.tracks.track;
+  let html = await findSong(music);
 
-  music.forEach((song) => {
-    const artist = song["im:artist"].label;
-    const musicTitle = song["im:name"].label;
-    const image = song["im:image"];
-    console.log(image);
-    html += `
-     <div class="music-album">
-        <div class="music-image">
-          <img src="${image[2].label}" alt="" />
-        </div>
-        <div class="music-info">
-          <p class="music-name">${musicTitle}</p>
-          <span class="artist">${artist}</span>
-        </div>
-      </div>
-    
-    `;
-  });
   document.querySelector(".trending-music").innerHTML += html;
   const musicRow = document.querySelector(".trending-music");
   document.querySelector(".next-slide").addEventListener("click", () => {
@@ -235,4 +217,42 @@ async function trendingMusic() {
     musicRow.scrollBy({ left: -1000, behavior: "smooth" });
   });
 }
+
+getTrendingSongs();
 trendingMusic();
+async function findSong(music) {
+  const cards = Promise.all(
+    music.map(async (track) => {
+      const trackName = track.name;
+      const artistName = track.artist.name;
+      const getSong = await fetch(
+        `https://itunes.apple.com/search?term=${artistName} + ${trackName}&media=music&limit=1`,
+      );
+      const song = await getSong.json();
+      console.log(song.results);
+
+      let trackDetails = song.results[0];
+      const bigImage = trackDetails?.artworkUrl100.replace(
+        "100x100",
+        "600x600",
+      );
+
+      return `
+       <div class="music-album">
+          <div class="music-image">
+            <img src="${bigImage}" alt="" />
+          </div>
+          <div class="music-info">
+            <p class="music-name">${trackDetails?.trackName}</p>
+            <span class="artist">${trackDetails?.artistName}</span>
+          </div>
+        </div>
+  
+      `;
+    }),
+  );
+
+  const html = (await cards).join("");
+
+  return html;
+}
