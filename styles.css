@@ -1,13 +1,37 @@
+/* STYLE GUIDE 
+FONT SIZES 
+ 10
+ 12
+ 14
+ 16
+ 18
+ 20
+ 24
+ 28
+ 36
+ 44
+ 52
+  FONT-WEIGHTS 
+  300
+  400
+  500
+  600
+  700
+  800
+
+*/
 :root {
-  --font-sm: 0.63rem;
-  --font-md: 0.75rem;
+  --font-xs: 0.625rem;
+  --font-sm: 0.75rem;
+  --font-md: 0.875rem;
   --font-base: 1rem;
-  --font-bg: 1.25rem;
-  --font-lg: 1.57rem;
-  --font-xl: 2rem;
-  --font-xxl: 2.44rem;
-  --font-h2: 3.06rem;
-  --font-h1: 3.82rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+  --font-3xl: 1.75rem;
+  --font-h3: 2.25rem;
+  --font-h2: 2.75rem;
+  --font-h1: 3.25rem;
   --weight-300: 300;
   --weight-400: 400;
   --weight-500: 500;
@@ -26,26 +50,23 @@ body {
   background-color: #000;
 }
 
-/* STYLE GUIDE 
-FONT SIZES 
- 10
- 12
- 16
- 20
- 25
- 32
- 39
- 49
- 61
-  FONT-WEIGHTS 
-  300
-  400
-  500
-  600
-  700
-  800
+h1 {
+  font-size: var(--font-h1);
+}
 
-*/
+h2 {
+  font-size: var(--font-h2);
+}
+
+h3 {
+  font-size: var(--font-h3);
+}
+h4 {
+  font-size: var(--font-3xl);
+}
+p {
+  font-size: var(--font-base);
+}
 .hero {
   position: relative;
   height: 100vh;
@@ -281,8 +302,6 @@ FONT SIZES
   padding: 10px;
   width: 350px;
   height: 200px;
-
-  /* / */
 }
 
 .movie-name {
