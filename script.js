@@ -33,17 +33,25 @@ async function getPopularMovies() {
             </div>
           </div>
           <div class="movie-meta">
-            <span class="rating">★${movie.vote_average.toFixed(1)}</span>
+            <span class="rating movie-tag">★${movie.vote_average.toFixed(1)}</span>
             <span class="dot">•</span>
-            <span>${movie.release_date.slice(0, 4)}</span>
+            <span class="movie-tag">${movie.release_date.slice(0, 4)}</span>
             <span class="dot">•</span>
-            <span class="genre-tag">drama</span>
-            <span class="genre-tag">Adventure</span>
+            <span class=" movie-tag">drama</span>
+            <span class=" movie-tag">Adventure</span>
           </div>
         </div> 
     `;
   });
   document.querySelector(".trending-movies").innerHTML = html;
+  const movieRow = document.querySelector(".trending-movies");
+  document.querySelector(".movie-slide-right").addEventListener("click", () => {
+    movieRow.scrollBy({ left: 1000, behavior: "smooth" });
+  });
+
+  document.querySelector(".movie-slide-left").addEventListener("click", () => {
+    movieRow.scrollBy({ left: -1000, behavior: "smooth" });
+  });
 }
 getPopularMovies();
 // async function loadPage() {
