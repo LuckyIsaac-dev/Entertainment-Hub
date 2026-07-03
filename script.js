@@ -52,8 +52,10 @@ async function getPopularMovies(genre) {
             <span class="movie-tag">${movie.release_date.slice(0, 4)}</span>
             <span class="dot">•</span>
             <span class=" movie-tag">${genre[movie.genre_ids[0]]}</span>
-             <span class="dot">|</span>
-            <span class=" movie-tag">${genre[movie.genre_ids[1]]}</span>
+             
+            <span class=" movie-tag">${
+              movie.genre_ids.length >= 2 ? genre[movie.genre_ids[1]] : ""
+            }</span>
           </div>
         </div> 
     `;
@@ -69,7 +71,7 @@ async function getPopularMovies(genre) {
   });
 }
 
-async function getMovies() {
+async function getMovies(genre) {
   try {
     const res = await fetch(
       `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`,
@@ -95,8 +97,8 @@ async function getMovies() {
             <span class="dot">•</span>
             <span>${movie.release_date.slice(0, 4)}</span>
             <span class="dot">•</span>
-            <span class="genre-tag">${movie.media_type}</span>
-            <span class="genre-tag">Adventure</span>
+            <span class="genre-tag">${genre[movie.genre_ids[0]]}</span>
+            <span class="genre-tag">${movie.genre_ids.length >= 2 ? genre[movie.genre_ids[1]] : ""}</span>
           </div>
   
             <p class="description">
@@ -179,12 +181,11 @@ async function findSong(music) {
 
 async function init() {
   let genre = await getMovieGenre();
-  console.log(genre);
 
   await getTrendingSongs();
   await getPopularMovies(genre);
 
-  getMovies().then(() => {
+  getMovies(genre).then(() => {
     console.log("starting");
     const container = document.querySelectorAll(".carousel-container");
     container.forEach((container) => {

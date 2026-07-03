@@ -358,6 +358,7 @@ FONT SIZES
   transform: translateY(-8px);
 }
 
+/* Gradient Overlay */
 .movie-card::before {
   content: "";
   position: absolute;
