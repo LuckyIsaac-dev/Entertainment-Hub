@@ -12,20 +12,40 @@
 //   return tracks;
 // }
 
-// function getMovies() {
-//   const movies = fetch(
-//     `https://api.themoviedb.org/3/movie/popular?api_key=${apiKey}`,
-//   )
-//     .then((response) => {
-//       return response.json();
-//     })
-//     .then((movies) => {
-//       console.log(movies);
-//     });
+async function getPopularMovies() {
+  const data = await fetch(
+    `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`,
+  );
+  const res = await data.json();
+  const movies = res.results;
+  let html = "";
+  movies.forEach((movie) => {
+    const backdrop = `https://image.tmdb.org/t/p/original${movie.backdrop_path}`;
 
-//   return movies;
-// }
-
+    html += `
+     <div>
+          <div
+            class="movie-card"
+            style="background-image: url(${backdrop})"
+          >
+            <div class="movie-info">
+              <h3>${movie.title}</h3>
+            </div>
+          </div>
+          <div class="movie-meta">
+            <span class="rating">★${movie.vote_average.toFixed(1)}</span>
+            <span class="dot">•</span>
+            <span>${movie.release_date.slice(0, 4)}</span>
+            <span class="dot">•</span>
+            <span class="genre-tag">drama</span>
+            <span class="genre-tag">Adventure</span>
+          </div>
+        </div> 
+    `;
+  });
+  document.querySelector(".trending-movies").innerHTML = html;
+}
+getPopularMovies();
 // async function loadPage() {
 //   try {
 //     await Promise.all([getTrack(), getMovies()]);
@@ -83,8 +103,6 @@ async function getMovies() {
   } catch (error) {
     console.log(error, "please try again");
   }
-
-  // console.log(hero);
 }
 
 getMovies().then(() => {
@@ -137,7 +155,7 @@ async function getTrendingSongs() {
 }
 
 getTrendingSongs();
-trendingMusic();
+// trendingMusic();
 async function findSong(music) {
   const cards = Promise.all(
     music.map(async (track) => {
@@ -147,7 +165,6 @@ async function findSong(music) {
         `https://itunes.apple.com/search?term=${artistName} + ${trackName}&media=music&limit=1`,
       );
       const song = await getSong.json();
-      console.log(song.results);
 
       let trackDetails = song.results[0];
       const bigImage = trackDetails?.artworkUrl100.replace(
