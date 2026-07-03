@@ -12,12 +12,26 @@
 //   return tracks;
 // }
 
-async function getPopularMovies() {
+async function getMovieGenre() {
+  const genreMap = {};
+  const movieGenre = await fetch(
+    `https://api.themoviedb.org/3/genre/movie/list?api_key=${API_KEY}`,
+  );
+  const genres = await movieGenre.json();
+  genres.genres.forEach((gen) => {
+    genreMap[gen.id] = gen.name;
+  });
+  return genreMap;
+}
+
+async function getPopularMovies(genre) {
   const data = await fetch(
     `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`,
   );
   const res = await data.json();
   const movies = res.results;
+  console.log(movies);
+
   let html = "";
   movies.forEach((movie) => {
     const backdrop = `https://image.tmdb.org/t/p/original${movie.backdrop_path}`;
@@ -33,12 +47,13 @@ async function getPopularMovies() {
             </div>
           </div>
           <div class="movie-meta">
-            <span class="rating movie-tag">★${movie.vote_average.toFixed(1)}</span>
+            <span class="rating movie-tag">★ ${movie.vote_average.toFixed(1)}</span>
             <span class="dot">•</span>
             <span class="movie-tag">${movie.release_date.slice(0, 4)}</span>
             <span class="dot">•</span>
-            <span class=" movie-tag">drama</span>
-            <span class=" movie-tag">Adventure</span>
+            <span class=" movie-tag">${genre[movie.genre_ids[0]]}</span>
+             <span class="dot">|</span>
+            <span class=" movie-tag">${genre[movie.genre_ids[1]]}</span>
           </div>
         </div> 
     `;
@@ -53,15 +68,6 @@ async function getPopularMovies() {
     movieRow.scrollBy({ left: -1000, behavior: "smooth" });
   });
 }
-getPopularMovies();
-// async function loadPage() {
-//   try {
-//     await Promise.all([getTrack(), getMovies()]);
-//     console.log("page has loaded await feature");
-//   } catch (error) {
-//     console.log("unexpected errro in async await");
-//   }
-// }
 
 async function getMovies() {
   try {
@@ -113,46 +119,19 @@ async function getMovies() {
   }
 }
 
-getMovies().then(() => {
-  console.log("starting");
-  const container = document.querySelectorAll(".carousel-container");
-  container.forEach((container) => {
-    container.classList.remove("active");
-  });
-  let current = 0;
-  container[0].classList.add("active");
-
-  function nextSlide() {
-    const currentSlide = container[current];
-
-    let next = current + 1;
-
-    if (next >= container.length) next = 0;
-    const nextSlide = container[next];
-
-    currentSlide.classList.add("prev");
-    nextSlide.classList.add("active");
-
-    setTimeout(() => {
-      currentSlide.classList.remove("active");
-      currentSlide.classList.remove("prev");
-    }, 1000);
-
-    current = next;
-  }
-  setInterval(nextSlide, 10000);
-});
-
 async function getTrendingSongs() {
   const data = await fetch(
     `https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&limit=20&api_key=${LAST_FM_KEY}&format=json`,
   );
+
   const response = await data.json();
   const music = response.tracks.track;
   let html = await findSong(music);
 
   document.querySelector(".trending-music").innerHTML += html;
+
   const musicRow = document.querySelector(".trending-music");
+
   document.querySelector(".next-slide").addEventListener("click", () => {
     musicRow.scrollBy({ left: 1000, behavior: "smooth" });
   });
@@ -162,8 +141,6 @@ async function getTrendingSongs() {
   });
 }
 
-getTrendingSongs();
-// trendingMusic();
 async function findSong(music) {
   const cards = Promise.all(
     music.map(async (track) => {
@@ -199,3 +176,42 @@ async function findSong(music) {
 
   return html;
 }
+
+async function init() {
+  let genre = await getMovieGenre();
+  console.log(genre);
+
+  await getTrendingSongs();
+  await getPopularMovies(genre);
+
+  getMovies().then(() => {
+    console.log("starting");
+    const container = document.querySelectorAll(".carousel-container");
+    container.forEach((container) => {
+      container.classList.remove("active");
+    });
+    let current = 0;
+    container[0].classList.add("active");
+
+    function nextSlide() {
+      const currentSlide = container[current];
+
+      let next = current + 1;
+
+      if (next >= container.length) next = 0;
+      const nextSlide = container[next];
+
+      currentSlide.classList.add("prev");
+      nextSlide.classList.add("active");
+
+      setTimeout(() => {
+        currentSlide.classList.remove("active");
+        currentSlide.classList.remove("prev");
+      }, 1000);
+
+      current = next;
+    }
+    setInterval(nextSlide, 10000);
+  });
+}
+init();

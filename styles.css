@@ -358,8 +358,7 @@ FONT SIZES
   transform: translateY(-8px);
 }
 
-/* Gradient Overlay */
-/* .movie-card::before {
+.movie-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -371,7 +370,7 @@ FONT SIZES
     rgba(0, 0, 0, 0.35) 45%,
     transparent 70%
   );
-} */
+}
 
 .movie-info {
   position: absolute;
