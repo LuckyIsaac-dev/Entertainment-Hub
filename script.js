@@ -91,7 +91,7 @@ async function getMovies(genre) {
         >
      
         <div class="carousel-data">
-          <h2 class="title">${movie.title}</h2>
+          <h1 class="title">${movie.title}</h1>
           <div class="meta">
             <span class="rating">★ ${movie.vote_average.toFixed(1)} </span>
             <span class="dot">•</span>

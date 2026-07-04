@@ -38,6 +38,30 @@ FONT SIZES
   --weight-600: 600;
   --weight-700: 700;
   --weight-800: 800;
+  --primary: #ec1919;
+  --primary-50: #fff1f1;
+  --primary-100: #ffe0e0;
+  --primary-200: #ffc5c5;
+  --primary-300: #ff9d9d;
+  --primary-400: #ff6565;
+  --primary-500: #fe3535;
+  --primary-700: #c70e0e;
+  --primary-800: #a41010;
+  --primary-900: #871515;
+  --primary-950: #4a0505;
+  --grey: #1f1414;
+  --grey-50: #f8f5f4;
+  --grey-100: #f0e8e4;
+  --grey-200: #dfd0c9;
+  --grey-300: #cbb1a6;
+  --grey-400: #b58e82;
+  --grey-500: #a67569;
+  --grey-600: #99655d;
+  --grey-700: #7f534f;
+  --grey-800: #684544;
+  --grey-900: #553a39;
+  --white: #fafaf9;
+  --white-50: #f5f5f4;
 }
 
 * {
@@ -52,20 +76,24 @@ body {
 
 h1 {
   font-size: var(--font-h1);
+  line-height: 1;
 }
 
 h2 {
   font-size: var(--font-h2);
+  line-height: 1;
 }
 
 h3 {
   font-size: var(--font-h3);
+  line-height: 1;
 }
 h4 {
   font-size: var(--font-3xl);
 }
 p {
   font-size: var(--font-base);
+  line-height: 1.6;
 }
 .hero {
   position: relative;
@@ -104,7 +132,7 @@ p {
   top: 50%;
   left: 2%;
   transform: translateY(-50%);
-  max-width: 672px;
+  max-width: 675px;
 }
 .carousel-container img {
   width: 100%;
@@ -120,16 +148,16 @@ p {
   font-size: var(--font-sm);
 }
 .title {
-  /* color: rgb(236, 25, 25); */
-  font-size: var(--font-h2);
-  font-weight: 900;
+  color: var(--white);
+
+  font-weight: var(--weight-800);
   line-height: 1;
   margin-bottom: 1rem;
-  color: #ddd;
+  /* color: #ddd; */
   text-transform: uppercase;
 }
 .rating {
-  color: rgb(236, 25, 25);
+  color: rgb(240, 19, 19);
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -160,7 +188,7 @@ p {
 }
 
 .play {
-  background-color: rgb(236, 25, 25);
+  background-color: var(--primary);
   color: #ddd;
 }
 
