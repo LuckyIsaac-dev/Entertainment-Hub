@@ -379,7 +379,8 @@ p {
   font-size: var(--font-h1);
   font-weight: 700;
   right: 0%;
-
+  border: none;
+  background-color: transparent;
   height: 90%;
   justify-content: center;
   display: flex;
