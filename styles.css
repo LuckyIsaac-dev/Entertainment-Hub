@@ -50,6 +50,7 @@ FONT SIZES
   --primary-900: #871515;
   --primary-950: #4a0505;
   --grey: #1f1414;
+  --background-grey: #05070a;
   --grey-50: #f8f5f4;
   --grey-100: #f0e8e4;
   --grey-200: #dfd0c9;
@@ -71,7 +72,7 @@ FONT SIZES
 }
 body {
   font-family: "Inter", sans-serif;
-  background-color: #000;
+  background-color: var(--background-grey);
 }
 
 h1 {
@@ -100,6 +101,21 @@ p {
   height: 100vh;
   overflow: hidden;
 }
+.hero::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 250px;
+
+  background: linear-gradient(transparent, #05070a);
+
+  z-index: 5;
+}
 .carousel-container {
   position: absolute;
   inset: 0;
@@ -118,13 +134,13 @@ p {
   z-index: 1;
   background:
     linear-gradient(
-      135deg,
+      to right,
       rgba(0, 0, 0, 0.95) 0%,
       rgba(0, 0, 0, 0.75) 30%,
       rgba(0, 0, 0, 0.4) 60%,
-      rgba(0, 0, 0, 0.75) 100%
+      rgba(0, 0, 0, 0.8) 100%
     ),
-    linear-gradient(to top, rgba(0, 0, 0, 1), transparent 40%);
+    linear-gradient(to top, #05070a, transparent 40%);
 }
 .carousel-data {
   position: absolute;
