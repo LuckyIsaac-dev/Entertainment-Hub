@@ -148,7 +148,7 @@ p {
   top: 50%;
   left: 2%;
   transform: translateY(-50%);
-  max-width: 675px;
+  max-width: 690px;
 }
 .carousel-container img {
   width: 100%;
@@ -181,6 +181,7 @@ p {
   opacity: 0.4;
 }
 .description {
+  width: 672px;
   font-size: 1rem;
   line-height: 1.6;
   color: #ddd;
@@ -236,16 +237,29 @@ p {
 }
 
 .seperator {
-  padding: 3rem 0rem;
-  color: #ddd;
+  padding: 2rem 1rem;
+  color: var(--white);
+  font-size: var(--font-2xl);
+  font-weight: var(--weight-700);
+  text-transform: capitalize;
 }
+.neon {
+  color: #ec1919;
+  font-size: var(--font-xl);
 
+  text-shadow:
+    0 0 5px #ec1919,
+    0 0 10px #ec1919,
+    0 0 20px #ec1919,
+    0 0 40px #ec1919;
+  padding-right: 0.63rem;
+}
 /* Music section */
 .trending-music {
   display: grid;
   grid-auto-columns: 300px;
   grid-auto-flow: column;
-
+  margin-top: -30px;
   overflow-x: scroll;
   overflow-x: hidden;
   scroll-behavior: smooth;
