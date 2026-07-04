@@ -373,6 +373,7 @@ p {
 }
 
 .movie-slide-right {
+  font-size: var(--font-3xl);
   color: white;
   position: absolute;
   top: 0%;
@@ -389,6 +390,13 @@ p {
   width: 100px;
   cursor: pointer;
 }
+
+.movie-slide-right:hover {
+  background-color: #871515;
+}
+/* .arrow-image {
+  width: 100px;
+} */
 .movie-slide-left {
   color: white;
   position: absolute;
