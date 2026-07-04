@@ -43,7 +43,7 @@ async function getPopularMovies(genre) {
             style="background-image: url(${backdrop})"
           >
             <div class="movie-info">
-              <h3>${movie.title}</h3>
+              <h6>${movie.title}</h6>
             </div>
           </div>
           <div class="movie-meta">
