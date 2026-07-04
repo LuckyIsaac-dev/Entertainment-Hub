@@ -392,17 +392,20 @@ p {
 }
 
 .movie-slide-right:hover {
-  background-color: #871515;
+  background-color: rgba(5, 7, 10, 0.7);
 }
-/* .arrow-image {
-  width: 100px;
-} */
+.movie-slide-left:hover {
+  background-color: rgba(5, 7, 10, 0.7);
+}
+
 .movie-slide-left {
   color: white;
   position: absolute;
   top: 0%;
   font-size: var(--font-h1);
   font-weight: 700;
+  border: none;
+  background: transparent;
   left: 0%;
 
   height: 90%;
@@ -438,10 +441,6 @@ p {
   background-position: center;
 
   transition: transform 0.3s ease;
-}
-
-.movie-card:hover {
-  transform: translateY(-8px);
 }
 
 /* Gradient Overlay */
