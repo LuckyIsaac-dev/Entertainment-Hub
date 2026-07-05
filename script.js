@@ -11,6 +11,15 @@
 
 //   return tracks;
 // }
+// NAV OR SIDEBAR
+// ENTERTAINMENT NEWS //
+//MUSIC PAGE
+//MOVIE PAGE
+//ENTERTAINMENT NEWS PAGE
+// DETAILS PAGE FOR MOVIES OR MUSIC
+//TOP CHARTS PAGE
+//ABOUT PAGE
+//BETTER UI FOR THE HOMEPAGE
 
 async function getMovieGenre() {
   const genreMap = {};
